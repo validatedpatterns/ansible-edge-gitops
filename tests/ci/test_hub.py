@@ -1,6 +1,5 @@
 import base64
 import os
-import subprocess
 
 import pytest
 from ocp_resources.secret import Secret
