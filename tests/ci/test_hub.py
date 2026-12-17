@@ -109,7 +109,7 @@ def test_vm_status_hub(openshift_dyn_client):
         for vm in vm_list:
             try:
                 vms = VirtualMachine.get(
-                    dyn_client=openshift_dyn_client, namespace=namespace, name=vm
+                    client=openshift_dyn_client, namespace=namespace, name=vm
                 )
                 vm = next(vms)
             except NotFoundError:
@@ -138,13 +138,13 @@ def test_vm_status_hub(openshift_dyn_client):
     indirect=True,
 )
 def test_aap_login(openshift_dyn_client):
-    console_url = route_url(openshift_dyn_client, "openshift-console", "console")
-    aap_url = route_url(openshift_dyn_client, "ansible-automation-platform", "aap")
+    console_url = route_url(client=openshift_dyn_client, "openshift-console", "console")
+    aap_url = route_url(client=openshift_dyn_client, "ansible-automation-platform", "aap")
     password = kubeadmin_password()
 
     aapsecret = next(
         Secret.get(
-            dyn_client=openshift_dyn_client,
+            client=openshift_dyn_client,
             namespace="ansible-automation-platform",
             name="aap-admin-password",
         ),
