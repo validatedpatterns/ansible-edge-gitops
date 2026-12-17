@@ -138,8 +138,16 @@ def test_vm_status_hub(openshift_dyn_client):
     indirect=True,
 )
 def test_aap_login(openshift_dyn_client):
-    console_url = route_url(client=openshift_dyn_client, "openshift-console", "console")
-    aap_url = route_url(client=openshift_dyn_client, "ansible-automation-platform", "aap")
+    console_url = route_url(
+        client=openshift_dyn_client,
+        namespace="openshift-console",
+        name="console",
+    )
+    aap_url = route_url(
+        client=openshift_dyn_client,
+        namespace="ansible-automation-platform",
+        name="aap",
+    )
     password = kubeadmin_password()
 
     aapsecret = next(
