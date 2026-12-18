@@ -11,7 +11,7 @@ def route_url(openshift_dyn_client, namespace, name):
     routes = [
         route
         for route in Route.get(
-            dyn_client=openshift_dyn_client, namespace=namespace, name=name
+            client=openshift_dyn_client, namespace=namespace, name=name
         )
     ]
 
@@ -29,7 +29,7 @@ def gateway_url(openshift_dyn_client, namespace, name):
     gateways = [
         gateway
         for gateway in Gateway.get(
-            dyn_client=openshift_dyn_client, namespace=namespace, name=name
+            client=openshift_dyn_client, namespace=namespace, name=name
         )
     ]
 
